@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --blue-50: #eff6ff;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  --rtl-flip: scaleX(-1);
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: var(--rtl-flip);
+}
+
+/* RTL-aware margins */
+[dir="rtl"] .rtl-ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .rtl-mr-auto {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* RTL-aware borders */
+[dir="rtl"] .rtl-border-l {
+  border-left: none;
+  border-right: 1px solid;
+}
+
+[dir="rtl"] .rtl-border-r {
+  border-right: none;
+  border-left: 1px solid;
+}
+
+/* RTL-aware text alignment */
+[dir="rtl"] .rtl-text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .rtl-text-right {
+  text-align: left;
+}
+
+/* RTL-aware padding */
+[dir="rtl"] .rtl-pl {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+[dir="rtl"] .rtl-pr {
+  padding-right: 0;
+  padding-left: 1rem;
+}
+
+/* Print Styles */
+@media print {
+  /* Hide non-essential elements */
+  aside,
+  button,
+  .print\:hidden,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset body styles for print */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+  }
+
+  /* Main content adjustments */
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Table styles for print */
+  table {
+    width: 100% !important;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    font-size: 10pt !important;
+  }
+
+  th {
+    background-color: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide interactive elements */
+  .cursor-pointer,
+  .hover\:bg-blue-100,
+  .group {
+    cursor: default !important;
+  }
+
+  /* Ensure text is visible */
+  .text-blue-900,
+  .text-blue-600 {
+    color: #000 !important;
+  }
+
+  .bg-blue-50 {
+    background-color: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page breaks */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  /* Hide validation and messages */
+  .bg-green-50,
+  .bg-red-50 {
+    display: none;
+  }
+}
